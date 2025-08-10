@@ -1,6 +1,6 @@
 ---
 title: "Shaken it up"
-subtitle: "The drinking habits of 007"
+subtitle: "Causing a stir in the drinking habits of 007"
 author: ""
 format: 
   revealjs:
@@ -124,6 +124,14 @@ tidyplot(
 . . . 
 
 61.3 drinks per day
+
+. . . 
+
+2.7 L or gin or vodka in one day
+
+. . . 
+
+About half the volume of blood of a typical human
 
 # Is it getting worse?
 
