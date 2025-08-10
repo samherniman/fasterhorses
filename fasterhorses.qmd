@@ -1,0 +1,140 @@
+---
+title: "Shaken it up"
+subtitle: "The drinking habits of 007"
+author: ""
+format: 
+  revealjs:
+    theme: serif
+    embed-resources: true
+---
+
+# I watched every James Bond movie so you don't have to
+
+::: {.notes}
+I watched every James Bond movie and I did it to answer one specific question
+:::
+
+# Does James Bond have a drinking problem?
+
+# Answer:
+
+. . . 
+
+Maybe
+
+. . . 
+
+IDK. I'm not a doctor
+
+# Over 24 films
+
+# and 3044 minutes
+
+# 39 drinks
+
+# 1 drink every 78.05 minutes
+
+::: {.notes}
+I if we assume he sleeps for 6 hours a night and spends the rest of his time drinking, that means he has 
+:::
+
+# 13.8 drinks per day
+
+::: {.notes}
+That's 41 oz of martinis a day which is more than the fatal dose of 37.5
+:::
+
+# According to the NHS...
+
+# That's a "potentially lethal amount of alcohol"
+
+# Does James Bond have a drinking problem?
+
+. . . 
+
+IDK. I'm not a doctor (but probably)
+
+# Is it getting worse?
+
+# 
+
+```{r}
+jb_df <- vroom::vroom("james_bond_drinks.csv") |> 
+  dplyr::mutate(
+    drinks_per_min = dplyr::if_else(
+      all_drinks == 0,
+      160,
+      Film_Length/all_drinks
+      )
+    )
+library(tidyplots)
+```
+
+```{r}
+tidyplot(
+  jb_df,
+  x = Movie,
+  y = all_drinks,
+  color = Bond
+) |> 
+  add_barstack_absolute() |> 
+  sort_x_axis_labels(Year, .reverse = FALSE) |>
+  adjust_x_axis(
+    title = "Film title",
+    rotate_labels = 51
+  ) |> 
+  adjust_size(width = NA, height = NA, unit = "cm") |>
+  adjust_font(fontsize = 12) |>
+  adjust_y_axis_title("Number of drinks") |>
+  # # adjust_legend_title("Transport type")|>
+  adjust_colors(new_colors = colors_discrete_seaside) |>
+  adjust_legend_title("Bond actor") |> 
+  adjust_legend_position(position = "top") 
+```
+
+# 
+
+```{r}
+
+tidyplot(
+  jb_df,
+  x = Movie,
+  y = drinks_per_min,
+  color = Bond
+) |> 
+  add_barstack_absolute() |> 
+  sort_x_axis_labels(Year, .reverse = FALSE) |>
+  adjust_x_axis(
+    title = "Film title",
+    rotate_labels = 51
+  ) |> 
+  adjust_size(width = NA, height = NA, unit = "cm") |>
+  adjust_font(fontsize = 12) |>
+  adjust_y_axis_title("Minutes per drink") |>
+  # # adjust_legend_title("Transport type")|>
+  adjust_colors(new_colors = colors_discrete_seaside) |>
+  adjust_legend_title("Bond actor") |> 
+  adjust_legend_position(position = "top") 
+```
+
+## Quantum of Solace
+
+1 drink every 17.6 minutes
+
+. . . 
+
+61.3 drinks per day
+
+# Is it getting worse?
+
+. . . 
+
+Yes
+
+. . . 
+
+A lot worse
+
+# Fin
+
+
